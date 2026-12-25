@@ -1,0 +1,68 @@
+{
+  "fill": {
+    "solid": "srgb:0.24706,0.69804,0.48235,1.00000"
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "glass": false,
+          "image-name": "shading.svg",
+          "name": "shading"
+        },
+        {
+          "glass": false,
+          "image-name": "handles.svg",
+          "name": "handles",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.45000,0.45000,0.47000,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "glass": false,
+          "image-name": "metal.svg",
+          "name": "metal"
+        }
+      ],
+      "name": "cutlery",
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": false,
+          "image-name": "shadow.svg",
+          "name": "shadow"
+        }
+      ],
+      "name": "long shadow",
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  }
+}
