@@ -1,0 +1,28 @@
+{
+  "configurations" : [
+    {
+      "id" : "6B0E3C52-6C0B-4E53-9C0A-3B6B0C1F7A11",
+      "name" : "Default",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:menuol.xcodeproj",
+      "identifier" : "EE48EEBA1F1E132E004DA56D",
+      "name" : "menuol"
+    }
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:menuol.xcodeproj",
+        "identifier" : "EE172F5E211C1A690045B016",
+        "name" : "tests"
+      }
+    }
+  ],
+  "version" : 1
+}
