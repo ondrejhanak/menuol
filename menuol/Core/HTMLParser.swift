@@ -64,11 +64,11 @@ struct HTMLParser: HTMLParserType {
 			if columns.count >= 3 {
 				priceDescription = columns[2].text ?? ""
 			}
-			let menuItem = MenuItem(title: title, order: result.count, priceDescription: priceDescription)
+			let menuItem = MenuItem(title: title, priceDescription: priceDescription)
 			result.append(menuItem)
 		}
 		if let appendix {
-			let menuItem = MenuItem(title: appendix, order: result.count, priceDescription: nil)
+			let menuItem = MenuItem(title: appendix, priceDescription: nil)
 			result.append(menuItem)
 		}
 		return result

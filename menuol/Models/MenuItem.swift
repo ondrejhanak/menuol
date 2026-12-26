@@ -10,7 +10,6 @@ import Foundation
 
 struct MenuItem: Hashable {
 	let title: String
-	let order: Int
 	let priceDescription: String?
 }
 
@@ -22,7 +21,7 @@ extension MenuItem: Identifiable {
 
 extension MenuItem {
 	static let demoItems = [
-		MenuItem(title: "Lorem ipsum", order: 1, priceDescription: "125 Kč"),
-		MenuItem(title: "Dolor sit amet", order: 2, priceDescription: "135 Kč"),
+		MenuItem(title: "Lorem ipsum", priceDescription: "125 Kč"),
+		MenuItem(title: "Dolor sit amet", priceDescription: "135 Kč"),
 	]
 }

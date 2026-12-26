@@ -39,13 +39,11 @@ final class HTMLParserTests {
 		// first menu item
 		let firstItem = venue.menuItems.first!
 		#expect(firstItem.title == "0,33 l Špenátová")
-		#expect(firstItem.order == 0)
 		#expect(firstItem.priceDescription == "25\u{00A0}Kč") // nbsp
 
 		// last menu item
 		let lastItem = venue.menuItems.last!
 		#expect(lastItem.title == "300 g  Míchaný salát s vařeným vejcem,olivami a balkánským sýrem")
-		#expect(lastItem.order == 5)
 		#expect(lastItem.priceDescription == "145\u{00A0}Kč") // nbsp
 
 		// restaurant without menu info "MacLaren's Pub"
@@ -60,7 +58,6 @@ final class HTMLParserTests {
 		// restaurant with footer info
 		#expect(venues[2].menuItems.count == 9)
 		#expect(venues[2].menuItems[8].title == "K polednímu menu Vám nabízíme 0,3l Kofolu, nebo Rajec za 25,- Kč")
-		#expect(venues[2].menuItems[8].order == 8)
 		#expect(venues[2].menuItems[8].priceDescription == nil)
 	}
 
@@ -79,7 +76,7 @@ final class HTMLParserTests {
 		</div>
 		"""
 		let venue = try #require(parser.venuesWithMenuItems(from: html).first)
-		#expect(venue.menuItems == [MenuItem(title: "Soup of the day", order: 0, priceDescription: "")])
+		#expect(venue.menuItems == [MenuItem(title: "Soup of the day", priceDescription: "")])
 	}
 
 	// MARK: - Private
