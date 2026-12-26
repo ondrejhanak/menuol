@@ -11,14 +11,16 @@ import Foundation
 import Testing
 
 struct HTTPClientTests {
+	/// The body echoes the requested URL and has non-ASCII text, so a wrong URL or encoding shows in the result.
 	@Test func success() async throws {
-		let data = Data("hello".utf8)
-		let session = MockURLProtocol.makeSession { _ in
+		let url = URL(string: "https://example.test/menu")!
+		let session = MockURLProtocol.makeSession { request in
+			let data = Data("Špenátová \(request.url?.absoluteString ?? "")".utf8)
 			let response = HTTPURLResponse(url: URL(string: "https://example.com")!, statusCode: 200, httpVersion: nil, headerFields: nil)!
 			return (response, data)
 		}
-		let result = try await HTTPClient(session: session).get(url: URL(string: "localhost")!)
-		#expect(result == "hello")
+		let result = try await HTTPClient(session: session).get(url: url)
+		#expect(result == "Špenátová https://example.test/menu")
 	}
 
 	@Test func failure() async {
