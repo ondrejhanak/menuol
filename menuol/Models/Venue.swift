@@ -28,6 +28,10 @@ extension Venue: Equatable {
 	static func == (lhs: Venue, rhs: Venue) -> Bool {
 		lhs.slug == rhs.slug
 	}
+
+	func hash(into hasher: inout Hasher) {
+		hasher.combine(slug)
+	}
 }
 
 extension Venue {
