@@ -13,7 +13,8 @@ Project was created for personal usage.
 - Manual protocols based constructor injection
 - Makefile for running `swiftlint`, `swiftformat`, tests and more
 - `automatic` code signing setup because of personal nature of the project
-- Unit tests
+- Czech and English localization in a string catalog, with English as the fallback
+- Unit tests in Swift Testing, checked by mutation: each test has to fail when a matching bug is put into the app code
 
 
 ## Preview
