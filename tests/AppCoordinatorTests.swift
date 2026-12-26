@@ -13,36 +13,31 @@ import ViewInspector
 
 @MainActor
 struct AppCoordinatorTests {
-	private func makeSUT() -> AppCoordinator {
+	private func makeSUT(venues: [Venue] = []) -> AppCoordinator {
 		AppCoordinator(
-			venueFetcher: VenueFetcher(httpClient: MockHTTPClient(), htmlParser: MockHTMLParser()),
+			venueFetcher: VenueFetcher(httpClient: MockHTTPClient(), htmlParser: MockHTMLParser(venues: venues)),
 			favoritesStorage: MockFavoritesStorage(),
 			geocoder: MockGeocoder()
 		)
 	}
 
-	@Test func startEmpty() {
-		let sut = makeSUT()
-		#expect(sut.path.isEmpty)
+	/// The exact path also guarantees that the coordinator starts with an empty one.
+	@Test func tappingVenue_opensItsMenu() async throws {
+		let venue = Venue.stubFilled
+		let sut = makeSUT(venues: [venue])
+		let view = sut.view(forRoute: .venues)
+		// Hosting runs the view's own fetch task.
+		ViewHosting.host(view: view)
+		defer { ViewHosting.expel() }
+
+		let row = try await waitFor { try view.inspect().find(ViewType.List.self).find(ViewType.Button.self) }
+		try row.tap()
+		#expect(sut.path == NavigationPath([AppRoute.menu(venue: venue)]))
 	}
 
-	@Test func showMenu() {
-		let sut = makeSUT()
+	@Test func menuRoute_showsGivenVenue() throws {
 		let venue = Venue.stubFilled
-		let expectedPath = NavigationPath([AppRoute.menu(venue: venue)])
-		#expect(sut.path != expectedPath)
-		sut.showMenu(ofVenue: venue)
-		#expect(sut.path == expectedPath)
-	}
-
-	@Test func viewTypes() throws {
-		let sut = makeSUT()
-		let venue = Venue.stubFilled
-
-		let menuView = sut.view(forRoute: .menu(venue: venue))
-		_ = try menuView.inspect().find(MenuListView.self)
-
-		let venueView = sut.view(forRoute: .venues)
-		_ = try venueView.inspect().find(VenueListView.self)
+		let view = makeSUT().view(forRoute: .menu(venue: venue))
+		_ = try view.inspect().find(MenuListView.self).find(text: venue.address)
 	}
 }

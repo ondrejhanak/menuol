@@ -29,14 +29,4 @@ struct VenueListViewTests {
 		_ = try await waitFor { try view.inspect().find(text: Venue.stubFilled.name) }
 		#expect(throws: (any Error).self) { try view.inspect().find(LoadErrorView.self) }
 	}
-
-	private func waitFor<T>(_ find: () throws -> T) async throws -> T {
-		for _ in 0 ..< 500 {
-			if let found = try? find() {
-				return found
-			}
-			try await Task.sleep(for: .milliseconds(10))
-		}
-		return try find()
-	}
 }
