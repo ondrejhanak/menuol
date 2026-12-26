@@ -9,8 +9,21 @@
 import Foundation
 @testable import menuol
 
-struct MockHTTPClient: HTTPClientType {
+actor MockHTTPClient: HTTPClientType {
+	private var fails: Bool
+
+	init(fails: Bool = false) {
+		self.fails = fails
+	}
+
+	func setFails(_ fails: Bool) {
+		self.fails = fails
+	}
+
 	func get(url: URL) async throws -> String {
-		""
+		if fails {
+			throw URLError(.badServerResponse)
+		}
+		return ""
 	}
 }

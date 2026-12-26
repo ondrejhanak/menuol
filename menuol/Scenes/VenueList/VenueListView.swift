@@ -31,12 +31,16 @@ struct VenueListView: View {
 		.overlay {
 			if viewModel.showSpinner {
 				LoadingView()
+			} else if viewModel.showError {
+				LoadErrorView {
+					Task { await viewModel.fetchVenues() }
+				}
 			}
 		}
 		.animation(.easeInOut(duration: 0.2), value: viewModel.venues)
 		.searchable(text: $viewModel.searchPhrase)
 		.task {
-			try? await viewModel.fetchVenues()
+			await viewModel.fetchVenues()
 		}
 	}
 }

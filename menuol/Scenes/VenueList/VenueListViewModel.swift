@@ -19,6 +19,12 @@ final class VenueListViewModel {
 	var searchPhrase = ""
 	var showSpinner = false
 	private(set) var allVenues: [Venue] = []
+	private var lastFetchFailed = false
+
+	/// A failed refresh stays silent while there are venues to show.
+	var showError: Bool {
+		lastFetchFailed && allVenues.isEmpty
+	}
 
 	var venues: [Venue] {
 		allVenues
@@ -41,7 +47,7 @@ final class VenueListViewModel {
 		self.onShowMenu = onShowMenu
 		foregroundTask = Task { [weak self] in
 			for await _ in NotificationCenter.default.notifications(named: UIApplication.didBecomeActiveNotification) {
-				try? await self?.fetchVenues()
+				await self?.fetchVenues()
 			}
 		}
 	}
@@ -61,12 +67,17 @@ final class VenueListViewModel {
 	}
 
 	/// Fetches list of venues along with menu.
-	func fetchVenues() async throws {
+	func fetchVenues() async {
 		showSpinner = allVenues.isEmpty
 		defer {
 			showSpinner = false
 		}
-		allVenues = try await venueFetcher.fetch()
+		do {
+			allVenues = try await venueFetcher.fetch()
+			lastFetchFailed = false
+		} catch {
+			lastFetchFailed = true
+		}
 	}
 
 	/// Toggles favorite state of given venue.
