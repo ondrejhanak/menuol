@@ -23,6 +23,17 @@ struct HTTPClientTests {
 		#expect(result == "Špenátová https://example.test/menu")
 	}
 
+	@Test(arguments: [404, 500])
+	func errorStatus_throws(_ statusCode: Int) async {
+		let session = MockURLProtocol.makeSession { _ in
+			let response = HTTPURLResponse(url: URL(string: "https://example.com")!, statusCode: statusCode, httpVersion: nil, headerFields: nil)!
+			return (response, Data())
+		}
+		await #expect(throws: URLError(.badServerResponse)) {
+			_ = try await HTTPClient(session: session).get(url: URL(string: "https://example.test/menu")!)
+		}
+	}
+
 	@Test func failure() async {
 		let session = MockURLProtocol.makeSession(error: NSError(domain: "test", code: 1))
 		await #expect(throws: (any Error).self) {

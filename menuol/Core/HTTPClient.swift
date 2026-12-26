@@ -24,7 +24,10 @@ struct HTTPClient: HTTPClientType {
 	// MARK: - Public
 
 	func get(url: URL) async throws -> String {
-		let (data, _) = try await session.data(from: url)
+		let (data, response) = try await session.data(from: url)
+		if let response = response as? HTTPURLResponse, !(200 ..< 300).contains(response.statusCode) {
+			throw URLError(.badServerResponse)
+		}
 		let html = String(bytes: data, encoding: .utf8) ?? ""
 		return html
 	}
