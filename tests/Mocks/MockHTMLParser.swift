@@ -10,7 +10,7 @@ import Foundation
 @testable import menuol
 
 struct MockHTMLParser: HTMLParserType {
-	var venues: [Venue] = []
+	let venues: [Venue]
 
 	func venuesWithMenuItems(from string: String) -> [Venue] {
 		venues

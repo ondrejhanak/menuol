@@ -17,7 +17,7 @@ struct HTTPClient: HTTPClientType {
 
 	// MARK: - Lifecycle
 
-	init(session: URLSession = URLSession.shared) {
+	init(session: URLSession) {
 		self.session = session
 	}
 

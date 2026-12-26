@@ -23,14 +23,14 @@ struct VenueListViewModelTests {
 	}
 
 	@Test func venues_areSortedIgnoringCaseAndDiacritics() async {
-		let sut = makeSUT(client: MockHTTPClient(), venues: makeVenues("Zdravá pecka", "Čínská YI restaurace", "asado grill", "BISTRO TERNO"))
+		let sut = makeSUT(client: MockHTTPClient(fails: false), venues: makeVenues("Zdravá pecka", "Čínská YI restaurace", "asado grill", "BISTRO TERNO"))
 		await sut.fetchVenues()
 		#expect(sut.venues.map(\.name) == ["asado grill", "BISTRO TERNO", "Čínská YI restaurace", "Zdravá pecka"])
 	}
 
 	@Test func favorites_comeFirstUntilToggledOff() async {
 		let venues = makeVenues("Zdravá pecka", "Telegraph Pulse", "asado grill")
-		let sut = makeSUT(client: MockHTTPClient(), venues: venues)
+		let sut = makeSUT(client: MockHTTPClient(fails: false), venues: venues)
 		await sut.fetchVenues()
 		sut.toggleFavorite(venues[0])
 		sut.toggleFavorite(venues[1])
@@ -41,7 +41,7 @@ struct VenueListViewModelTests {
 	}
 
 	@Test func search_ignoresCaseAndDiacritics() async {
-		let sut = makeSUT(client: MockHTTPClient(), venues: makeVenues("Čínská YI restaurace", "U Berňáku"))
+		let sut = makeSUT(client: MockHTTPClient(fails: false), venues: makeVenues("Čínská YI restaurace", "U Berňáku"))
 		await sut.fetchVenues()
 		sut.searchPhrase = "cinska"
 		#expect(sut.venues.map(\.name) == ["Čínská YI restaurace"])
@@ -60,7 +60,7 @@ struct VenueListViewModelTests {
 	}
 
 	@Test func failedRefresh_keepsVenuesWithoutError() async {
-		let client = MockHTTPClient()
+		let client = MockHTTPClient(fails: false)
 		let sut = makeSUT(client: client, venues: [.stubFilled])
 		await sut.fetchVenues()
 		await client.setFails(true)

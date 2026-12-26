@@ -12,7 +12,7 @@ import Foundation
 actor MockHTTPClient: HTTPClientType {
 	private var fails: Bool
 
-	init(fails: Bool = false) {
+	init(fails: Bool) {
 		self.fails = fails
 	}
 

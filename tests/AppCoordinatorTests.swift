@@ -13,9 +13,9 @@ import ViewInspector
 
 @MainActor
 struct AppCoordinatorTests {
-	private func makeSUT(venues: [Venue] = []) -> AppCoordinator {
+	private func makeSUT(venues: [Venue]) -> AppCoordinator {
 		AppCoordinator(
-			venueFetcher: VenueFetcher(httpClient: MockHTTPClient(), htmlParser: MockHTMLParser(venues: venues)),
+			venueFetcher: VenueFetcher(httpClient: MockHTTPClient(fails: false), htmlParser: MockHTMLParser(venues: venues)),
 			favoritesStorage: MockFavoritesStorage(),
 			geocoder: MockGeocoder()
 		)
@@ -37,7 +37,7 @@ struct AppCoordinatorTests {
 
 	@Test func menuRoute_showsGivenVenue() throws {
 		let venue = Venue.stubFilled
-		let view = makeSUT().view(forRoute: .menu(venue: venue))
+		let view = makeSUT(venues: []).view(forRoute: .menu(venue: venue))
 		_ = try view.inspect().find(MenuListView.self).find(text: venue.address)
 	}
 }

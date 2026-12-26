@@ -10,7 +10,7 @@ import SwiftUI
 
 struct AppView: View {
 	@State private var coordinator = AppCoordinator(
-		venueFetcher: VenueFetcher(httpClient: HTTPClient(), htmlParser: HTMLParser()),
+		venueFetcher: VenueFetcher(httpClient: HTTPClient(session: .shared), htmlParser: HTMLParser()),
 		favoritesStorage: FavoritesStorage(userDefaults: UserDefaults.standard),
 		geocoder: Geocoder()
 	)
