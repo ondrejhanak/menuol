@@ -64,20 +64,22 @@ final class HTMLParserTests {
 		#expect(venues[2].menuItems[8].priceDescription == nil)
 	}
 
-	@Test func menuItemWithTwoColumns_hasEmptyPriceDescription() throws {
+	/// Reading a missing cell would crash.
+	@Test func rowsWithMissingCells_areSkippedOrHaveEmptyPrice() throws {
 		let parser = HTMLParser()
 		let html = """
 		<div id="kmBox">
 			<div class="restaurace TwoCol-id1">
 				<div class="nazev-restaurace"><h3><a>Test Restaurant</a></h3></div>
-				<table><tr><td>1</td><td>Soup of the day</td></tr></table>
+				<table>
+					<tr><td>Soups</td></tr>
+					<tr><td>1</td><td>Soup of the day</td></tr>
+				</table>
 			</div>
 		</div>
 		"""
 		let venue = try #require(parser.venuesWithMenuItems(from: html).first)
-		let item = try #require(venue.menuItems.first)
-		#expect(item.title == "Soup of the day")
-		#expect(item.priceDescription?.isEmpty == true)
+		#expect(venue.menuItems == [MenuItem(title: "Soup of the day", order: 0, priceDescription: "")])
 	}
 
 	// MARK: - Private

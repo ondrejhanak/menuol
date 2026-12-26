@@ -56,15 +56,15 @@ struct HTMLParser: HTMLParserType {
 
 	private func menuItems(from element: XMLElement, appendix: String?) -> [MenuItem] {
 		var result = [MenuItem]()
-		let rows = element.css("tr")
-		for (index, row) in rows.enumerated() {
+		for row in element.css("tr") {
 			let columns = row.css("td")
+			guard columns.count >= 2 else { continue }
 			let title = columns[1].text ?? ""
 			var priceDescription = ""
 			if columns.count >= 3 {
 				priceDescription = columns[2].text ?? ""
 			}
-			let menuItem = MenuItem(title: title, order: index, priceDescription: priceDescription)
+			let menuItem = MenuItem(title: title, order: result.count, priceDescription: priceDescription)
 			result.append(menuItem)
 		}
 		if let appendix {
