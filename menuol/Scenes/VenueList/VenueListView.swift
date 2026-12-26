@@ -27,7 +27,7 @@ struct VenueListView: View {
 			}
 		}
 		.listStyle(.grouped)
-		.navigationTitle("Polední menu")
+		.navigationTitle(.venueListTitle)
 		.overlay {
 			if viewModel.showSpinner {
 				LoadingView()

@@ -63,9 +63,9 @@ struct VenueItemView: View {
 		} label: {
 			let symbol = isFavorited ? "heart.fill" : "heart"
 			let color = isFavorited ? Color.accent : Color.secondary
-			Image(systemName: symbol)
+			Label(isFavorited ? .removeFavorite : .addFavorite, systemImage: symbol)
+				.labelStyle(.iconOnly)
 				.frame(width: 44, height: 44)
-				.accessibilityLabel("Toggle favorite.")
 				.tint(color)
 		}
 		.buttonStyle(.borderless) // otherwise whole view triggers tap action

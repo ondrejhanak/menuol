@@ -23,7 +23,7 @@ struct VenueListViewTests {
 		ViewHosting.host(view: view)
 		defer { ViewHosting.expel() }
 
-		let retryButton = try await waitFor { try view.inspect().find(LoadErrorView.self).find(button: "Zkusit znovu") }
+		let retryButton = try await waitFor { try view.inspect().find(LoadErrorView.self).find(ViewType.Button.self) }
 		await client.setFails(false)
 		try retryButton.tap()
 		_ = try await waitFor { try view.inspect().find(text: Venue.stubFilled.name) }

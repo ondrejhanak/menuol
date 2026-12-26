@@ -70,10 +70,10 @@ struct MenuListView: View {
 						.tint(.red)
 				}
 			} else if viewModel.mapError != nil {
-				Text("Unable to load map.")
+				Text(.mapError)
 					.foregroundStyle(.secondary)
 			} else {
-				ProgressView("načítám mapu")
+				ProgressView(.mapLoading)
 			}
 		}
 		.frame(maxWidth: .infinity, alignment: .center)
@@ -81,7 +81,7 @@ struct MenuListView: View {
 	}
 
 	private var noDetailsView: some View {
-		Text("Restaurace nedodala aktuální údaje.")
+		Text(.noMenuItems)
 	}
 }
 

@@ -13,7 +13,7 @@ struct LoadingView: View {
 		VStack(spacing: 15) {
 			ProgressView()
 				.controlSize(.large)
-			Text("Loading")
+			Text(.loadingVenues)
 				.font(.body)
 		}
 		.foregroundStyle(.secondary)

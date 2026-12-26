@@ -13,11 +13,11 @@ struct LoadErrorView: View {
 
 	var body: some View {
 		ContentUnavailableView {
-			Label("Menu se nepodařilo načíst", systemImage: "exclamationmark.icloud")
+			Label(.loadErrorTitle, systemImage: "exclamationmark.icloud")
 		} description: {
-			Text("Zkontrolujte připojení k internetu nebo to zkuste později.")
+			Text(.loadErrorDescription)
 		} actions: {
-			Button("Zkusit znovu", action: retry)
+			Button(.loadErrorRetry, action: retry)
 				.buttonStyle(.borderedProminent)
 		}
 	}
