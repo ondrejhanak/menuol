@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 make lint       # Run SwiftLint (output: swiftlint.html)
 make lint-json  # Run SwiftLint (output: swiftlint.json, for programmatic processing)
 make format     # Run SwiftFormat on all Swift files
-make test       # Run unit tests with thread sanitizer on iPhone 15 Pro
+make test       # Run unit tests with thread sanitizer (scripts/test.py picks the simulator)
 make unused     # Find unused code via Periphery
 ```
 
@@ -16,7 +16,7 @@ To fix linter issues, run `make lint-json` first, then read `swiftlint.json`.
 
 To run a single test class:
 ```bash
-xcodebuild test -scheme menuol -destination 'platform=iOS Simulator,name=iPhone 15 Pro' -only-testing:tests/HTMLParserTests
+scripts/test.py -only-testing:tests/HTMLParserTests
 ```
 
 ## Architecture

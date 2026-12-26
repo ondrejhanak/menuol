@@ -12,7 +12,7 @@ format:
 	swiftformat $(SOURCES)
 
 test:
-	xcodebuild test -scheme menuol -destination 'platform=iOS Simulator,name=iPhone 15 Pro' -enableThreadSanitizer YES
+	@scripts/test.py
 
 unused:
 	periphery scan
