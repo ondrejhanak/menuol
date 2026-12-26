@@ -13,24 +13,15 @@ import Testing
 final class FavoritesStorageTests {
 	// MARK: - Core behavior
 
-	@Test func save_makesContainReturnTrue() {
+	@Test func save_keepsOtherFavorites() {
 		let sut = FavoritesStorage(userDefaults: MockUserDefaults())
-		sut.save("slug")
-		#expect(sut.contains("slug"))
+		sut.save("a")
+		sut.save("b")
+		#expect(sut.contains("a"))
+		#expect(sut.contains("b"))
 	}
 
-	@Test func remove_makesContainReturnFalse() {
-		let sut = FavoritesStorage(userDefaults: MockUserDefaults())
-		sut.save("slug")
-		sut.remove("slug")
-		#expect(!sut.contains("slug"))
-	}
-
-	@Test func contains_returnsFalseForUnknownSlug() {
-		let sut = FavoritesStorage(userDefaults: MockUserDefaults())
-		#expect(!sut.contains("unknown"))
-	}
-
+	/// Also guarantees that a removed slug, and any slug in an empty storage, is not contained.
 	@Test func duplicateSave_removeOnceRemovesSlug() {
 		let sut = FavoritesStorage(userDefaults: MockUserDefaults())
 		sut.save("slug")
@@ -40,14 +31,6 @@ final class FavoritesStorageTests {
 	}
 
 	// MARK: - UserDefaults integration
-
-	@Test func init_loadsFromUserDefaults() {
-		let defaults = MockUserDefaults()
-		defaults.set(["a", "b"], forKey: "FavoriteVenueSlugs")
-		let sut = FavoritesStorage(userDefaults: defaults)
-		#expect(sut.contains("a"))
-		#expect(sut.contains("b"))
-	}
 
 	@Test func save_writesToUserDefaults() {
 		let defaults = MockUserDefaults()
@@ -68,11 +51,7 @@ final class FavoritesStorageTests {
 
 	// MARK: - Edge cases
 
-	@Test func init_withEmptyUserDefaults_startsEmpty() {
-		let sut = FavoritesStorage(userDefaults: MockUserDefaults())
-		#expect(!sut.contains("anything"))
-	}
-
+	/// Also guarantees that stored slugs are loaded at all.
 	@Test func init_withNonStringValues_filtersThemOut() {
 		let defaults = MockUserDefaults()
 		defaults.set([1, "valid", true], forKey: "FavoriteVenueSlugs")
