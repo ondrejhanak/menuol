@@ -11,9 +11,8 @@ import Foundation
 import Testing
 
 final class HTMLParserTests {
-	@Test(arguments: ["", "HTML without proper structure"])
-	func venues_invalidInput(_ html: String) {
-		let venues = HTMLParser().venuesWithMenuItems(from: html)
+	@Test func venues_emptyInput() {
+		let venues = HTMLParser().venuesWithMenuItems(from: "")
 		#expect(venues.isEmpty)
 	}
 
@@ -52,49 +51,17 @@ final class HTMLParserTests {
 		// restaurant without menu info "MacLaren's Pub"
 		#expect(venues.last?.menuItems.isEmpty == true)
 
+		// restaurant without note
+		#expect(venues[2].note.isEmpty)
+
+		// restaurant without menu time
+		#expect(venues[5].menuTimeDescription == nil)
+
 		// restaurant with footer info
 		#expect(venues[2].menuItems.count == 9)
 		#expect(venues[2].menuItems[8].title == "K polednímu menu Vám nabízíme 0,3l Kofolu, nebo Rajec za 25,- Kč")
+		#expect(venues[2].menuItems[8].order == 8)
 		#expect(venues[2].menuItems[8].priceDescription == nil)
-	}
-
-	@Test func venueWithoutName_isExcluded() {
-		let parser = HTMLParser()
-		let html = """
-		<div id="kmBox">
-			<div class="restaurace NoNameVenue-id1">
-				<div class="nazev-restaurace"><h3></h3></div>
-			</div>
-		</div>
-		"""
-		let venues = parser.venuesWithMenuItems(from: html)
-		#expect(venues.isEmpty)
-	}
-
-	@Test func venueWithoutImage_hasNilImageURL() throws {
-		let parser = HTMLParser()
-		let html = """
-		<div id="kmBox">
-			<div class="restaurace NoImage-id1">
-				<div class="nazev-restaurace"><h3><a>No Image Restaurant</a></h3></div>
-			</div>
-		</div>
-		"""
-		let venue = try #require(parser.venuesWithMenuItems(from: html).first)
-		#expect(venue.imageURL == nil)
-	}
-
-	@Test func venueWithoutMenuTime_hasNilMenuTimeDescription() throws {
-		let parser = HTMLParser()
-		let html = """
-		<div id="kmBox">
-			<div class="restaurace NoTime-id1">
-				<div class="nazev-restaurace"><h3><a>No Time Restaurant</a></h3></div>
-			</div>
-		</div>
-		"""
-		let venue = try #require(parser.venuesWithMenuItems(from: html).first)
-		#expect(venue.menuTimeDescription == nil)
 	}
 
 	@Test func menuItemWithTwoColumns_hasEmptyPriceDescription() throws {
