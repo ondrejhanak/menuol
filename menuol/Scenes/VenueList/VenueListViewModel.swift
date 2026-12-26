@@ -33,7 +33,7 @@ final class VenueListViewModel {
 				let lhsIsFavorited = favoriteSlugsStorage.contains(lhs.slug)
 				let rhsIsFavorited = favoriteSlugsStorage.contains(rhs.slug)
 				if lhsIsFavorited == rhsIsFavorited {
-					return lhs.name < rhs.name
+					return lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
 				}
 				return lhsIsFavorited
 			}
