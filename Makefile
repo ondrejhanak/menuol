@@ -1,6 +1,6 @@
-SOURCES = menuol tests
+SOURCES = menuol tests uitests
 
-.PHONY: lint lint-json format test unused longs
+.PHONY: lint lint-json format test screenshots unused longs
 
 lint:
 	@swiftlint --reporter html > swiftlint.html; open swiftlint.html
@@ -13,6 +13,9 @@ format:
 
 test:
 	@scripts/test.py
+
+screenshots:
+	@scripts/screenshots.py
 
 unused:
 	periphery scan

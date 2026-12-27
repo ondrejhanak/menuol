@@ -9,6 +9,7 @@ make lint       # Run SwiftLint (output: swiftlint.html)
 make lint-json  # Run SwiftLint (output: swiftlint.json, for programmatic processing)
 make format     # Run SwiftFormat on all Swift files
 make test       # Run unit tests with thread sanitizer (scripts/test.py picks the simulator)
+make screenshots  # Retake README screenshots from live data (scripts/screenshots.py)
 make unused     # Find unused code via Periphery
 ```
 
