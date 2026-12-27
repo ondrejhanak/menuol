@@ -17,7 +17,7 @@ struct AppCoordinatorTests {
 		AppCoordinator(
 			venueFetcher: VenueFetcher(httpClient: MockHTTPClient(fails: false), htmlParser: MockHTMLParser(venues: venues)),
 			favoritesStorage: MockFavoritesStorage(),
-			geocoder: MockGeocoder()
+			geocoder: MockGeocoder(coordinates: [:])
 		)
 	}
 

@@ -10,7 +10,12 @@ import CoreLocation
 @testable import menuol
 
 struct MockGeocoder: GeocoderType {
+	let coordinates: [String: CLLocationCoordinate2D]
+
 	func coordinate(for address: String) async throws -> CLLocationCoordinate2D {
-		.init(latitude: 49.5940214, longitude: 17.2514789)
+		guard let coordinate = coordinates[address] else {
+			throw CLError(.geocodeFoundNoResult)
+		}
+		return coordinate
 	}
 }
