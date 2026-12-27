@@ -33,6 +33,21 @@ struct HTMLParser: HTMLParserType {
 		return result
 	}
 
+	/// Midnight in Czechia of the day the menus are for, as printed on the page.
+	func menuDate(from string: String) -> Date? {
+		guard
+			let html = try? HTML(html: string, encoding: .utf8),
+			let text = html.css("p.datum > strong").first?.text
+		else {
+			return nil
+		}
+		let formatter = DateFormatter()
+		formatter.locale = Locale(identifier: "cs_CZ")
+		formatter.timeZone = TimeZone(identifier: "Europe/Prague")
+		formatter.dateFormat = "EEEE d. MMMM yyyy"
+		return formatter.date(from: text)
+	}
+
 	// MARK: - Private
 
 	private func venue(from element: XMLElement) -> Venue? {

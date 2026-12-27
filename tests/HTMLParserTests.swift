@@ -61,6 +61,12 @@ final class HTMLParserTests {
 		#expect(venues[2].menuItems[8].priceDescription == nil)
 	}
 
+	@Test func menuDate_isMidnightInCzechia() throws {
+		let html = try loadHTML(from: "Venues.html")
+		let expected = try Date("2024-09-26T00:00:00+02:00", strategy: .iso8601)
+		#expect(HTMLParser().menuDate(from: html) == expected)
+	}
+
 	/// Reading a missing cell would crash.
 	@Test func rowsWithMissingCells_areSkippedOrHaveEmptyPrice() throws {
 		let parser = HTMLParser()
