@@ -15,6 +15,7 @@ Project was created for personal usage.
 - `automatic` code signing setup because of personal nature of the project
 - Czech and English localization in a string catalog, with English as the fallback
 - Unit tests in Swift Testing, checked by mutation: each test has to fail when a matching bug is put into the app code
+- README screenshots taken by a UI test on live data, using `make screenshots`
 
 
 ## Preview
